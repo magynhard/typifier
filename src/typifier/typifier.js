@@ -16,7 +16,7 @@ class Typifier {
      *
      * @example
      *
-     * Typifier.getVersion(); // => "0.1.3"
+     * Typifier.getVersion(); // => "0.3.0"
      *
      * @returns {string}
      */
@@ -287,18 +287,18 @@ class Typifier {
      *
      * Typifier.isBoolean(true); // => true
      * Typifier.isBoolean(false); // => true
-     * Typifier.isBoolean(new Boolean(true)); // => true
-     * Typifier.isBoolean(new Boolean(false)); // => true
+     * Typifier.isBoolean(new Boolean(true)); // => false
+     * Typifier.isBoolean(new Boolean(false)); // => false
      * Typifier.isBoolean(0); // => false
      * Typifier.isBoolean(1); // => false
      * Typifier.isBoolean("true"); // => false
      * Typifier.isBoolean("false"); // => false
      *
      * @param {any} value
-     * @returns {boolean} true if 'boolean' or instance of class 'Boolean', otherwise false
+     * @returns {boolean} true if 'boolean', otherwise false
      */
     static isBoolean(value) {
-        return typeof value === 'boolean' || (value instanceof Object && value.constructor.name === 'Boolean');
+        return typeof value === 'boolean';
     }
 
     /**
@@ -494,7 +494,7 @@ class Typifier {
  * @type {string}
  * @private
  */
-Typifier._version = "0.2.1";
+Typifier._version = "0.3.0";
 
 //<!-- MODULE -->//
 if (typeof module !== 'undefined' && module.exports) {

@@ -36,7 +36,7 @@ Get the version of the used library.
 
 **Example**
 ```js
-Typifier.getVersion(); // => "0.1.3"
+Typifier.getVersion(); // => "0.3.0"
 ```
 <a name="Typifier.isArray"></a>
 
@@ -312,7 +312,7 @@ Typifier.isNull("null"); // => false
 ### Typifier.isBoolean(value) &rarr; <code>boolean</code>
 Check if given variable is of type boolean (primitive).
 
-**Returns**: <code>boolean</code> - true if 'boolean' or instance of class 'Boolean', otherwise false  
+**Returns**: <code>boolean</code> - true if 'boolean', otherwise false  
 
 | Param | Type |
 | --- | --- |
@@ -323,8 +323,8 @@ Check if given variable is of type boolean (primitive).
 ```js
 Typifier.isBoolean(true); // => true
 Typifier.isBoolean(false); // => true
-Typifier.isBoolean(new Boolean(true)); // => true
-Typifier.isBoolean(new Boolean(false)); // => true
+Typifier.isBoolean(new Boolean(true)); // => false
+Typifier.isBoolean(new Boolean(false)); // => false
 Typifier.isBoolean(0); // => false
 Typifier.isBoolean(1); // => false
 Typifier.isBoolean("true"); // => false

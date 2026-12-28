@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="doc/_assets/logo.png" alt="typifier logo" width="180" />
+</div>
+
 # typifier
 
 [![npm package](https://img.shields.io/npm/v/typifier?color=default&style=plastic&logo=npm&logoColor=red)](https://www.npmjs.com/package/typifier)
@@ -93,9 +97,10 @@ Typifier.isFunction("cool")                     // => false
 Typifier.isClass(Typifier)                      // => true
 Typifier.isClass("stringy")                     // => false
 
-Typifier.is("Typifier", Typifier)               // => true
-Typifier.is("MyClass", MyClass)                 // => true
-Typifier.is("String", "some string")            // => true
+Typifier.is("class", Typifier)                  // => true
+Typifier.is("MyClass", new MyClass())           // => true
+Typifier.is("string", "some string")            // => true
+Typifier.is("String", new String("some string")) // => true
 Typifier.is("Array", [1,2,3])                   // => true
 Typifier.is("String", 123)                      // => false
 
@@ -122,6 +127,28 @@ Typifier.getType(true)                          // => "boolean"
 Typifier.getType(new Boolean(true))             // => "Boolean"
 Typifier.getType(/regex/g)                      // => "RegExp"
 
+```
+
+### TypeScript
+
+Built-in TypeScript definitions (`.d.ts`) with type guards are included:
+
+```typescript
+import Typifier, { type TypeName } from 'typifier';
+
+function format(value: unknown): string {
+    if (Typifier.isString(value)) {
+        return value.toUpperCase(); // narrowed to string
+    }
+    if (Typifier.isNumber(value)) {
+        return value.toFixed(2); // narrowed to number
+    }
+    if (!Typifier.isSet(value)) {
+        return 'unset';
+    }
+    const type: TypeName = Typifier.getType(value);
+    return `<${type}>`;
+}
 ```
 
 <a name="installation"></a>

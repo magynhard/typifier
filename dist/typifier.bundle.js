@@ -3,8 +3,8 @@
  *
  * The javascript library to get or check the type of a given variable.
  *
- * @version 0.2.1
- * @date 2025-08-29T12:29:13.854Z
+ * @version 0.3.0
+ * @date 2026-12-28T13:29:31.233Z
  * @link https://github.com/magynhard/typifier
  * @author Matthäus J. N. Beyrle
  * @copyright Matthäus J. N. Beyrle
@@ -23,7 +23,7 @@ class Typifier {
      *
      * @example
      *
-     * Typifier.getVersion(); // => "0.1.3"
+     * Typifier.getVersion(); // => "0.3.0"
      *
      * @returns {string}
      */
@@ -294,18 +294,18 @@ class Typifier {
      *
      * Typifier.isBoolean(true); // => true
      * Typifier.isBoolean(false); // => true
-     * Typifier.isBoolean(new Boolean(true)); // => true
-     * Typifier.isBoolean(new Boolean(false)); // => true
+     * Typifier.isBoolean(new Boolean(true)); // => false
+     * Typifier.isBoolean(new Boolean(false)); // => false
      * Typifier.isBoolean(0); // => false
      * Typifier.isBoolean(1); // => false
      * Typifier.isBoolean("true"); // => false
      * Typifier.isBoolean("false"); // => false
      *
      * @param {any} value
-     * @returns {boolean} true if 'boolean' or instance of class 'Boolean', otherwise false
+     * @returns {boolean} true if 'boolean', otherwise false
      */
     static isBoolean(value) {
-        return typeof value === 'boolean' || (value instanceof Object && value.constructor.name === 'Boolean');
+        return typeof value === 'boolean';
     }
 
     /**
@@ -501,7 +501,7 @@ class Typifier {
  * @type {string}
  * @private
  */
-Typifier._version = "0.2.1";
+Typifier._version = "0.3.0";
 
 
 /**
